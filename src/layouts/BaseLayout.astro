@@ -18,9 +18,10 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 			(() => {
 				const root = document.documentElement;
 				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-				const validatePreference = (value) =>
-					value === 'light' || value === 'dark' ? value : null;
-				let preference = null;
+				const modes = ['light', 'dark', 'system'];
+				// Light is the default when nothing valid is saved.
+				const validatePreference = (value) => (modes.includes(value) ? value : 'light');
+				let preference = 'light';
 
 				try {
 					preference = validatePreference(localStorage.getItem('theme'));
@@ -31,16 +32,17 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				const syncButton = () => {
 					const button = document.querySelector('[data-theme-toggle]');
 					if (!button) return;
-					const label = root.classList.contains('dark')
-						? 'Switch to light mode'
-						: 'Switch to dark mode';
+					const next = modes[(modes.indexOf(preference) + 1) % modes.length];
+					const label = `Theme: ${preference}. Switch to ${next}`;
+					button.dataset.mode = preference;
 					button.setAttribute('aria-label', label);
 					button.setAttribute('title', label);
 					button.hidden = false;
 				};
 
 				const applyTheme = () => {
-					root.classList.toggle('dark', preference ? preference === 'dark' : systemTheme.matches);
+					const isDark = preference === 'system' ? systemTheme.matches : preference === 'dark';
+					root.classList.toggle('dark', isDark);
 					syncButton();
 				};
 
@@ -48,7 +50,7 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				applyTheme();
 				document.addEventListener('DOMContentLoaded', syncButton, { once: true });
 				systemTheme.addEventListener('change', () => {
-					if (!preference) applyTheme();
+					if (preference === 'system') applyTheme();
 				});
 				window.addEventListener('storage', (event) => {
 					if (event.key !== 'theme' && event.key !== null) return;
@@ -63,7 +65,7 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				document.addEventListener('click', (event) => {
 					if (!(event.target instanceof Element)) return;
 					if (!event.target.closest('[data-theme-toggle]')) return;
-					preference = root.classList.contains('dark') ? 'light' : 'dark';
+					preference = modes[(modes.indexOf(preference) + 1) % modes.length];
 					try {
 						localStorage.setItem('theme', preference);
 					} catch {
@@ -97,12 +99,16 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 	</head>
 	<body>
 		<div class="container mx-auto max-w-xl text-sm px-3 sm:px-0">
-			<div class="border-x border-border border-dashed min-h-screen overflow-x-hidden">
-				<slot />
+			<div
+				class="border-x border-border border-dashed min-h-screen overflow-x-hidden flex flex-col"
+			>
+				<div class="flex justify-end p-2 print:hidden">
+					<ThemeToggle />
+				</div>
+				<div class="flex-1">
+					<slot />
+				</div>
 			</div>
-		</div>
-		<div class="fixed bottom-2 right-2">
-			<ThemeToggle />
 		</div>
 	</body>
 </html>
