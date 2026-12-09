@@ -146,7 +146,7 @@ export const SIDE_QUESTS: SideQuest[] = [
 	{
 		kind: 'verse',
 		projects: [{ name: 'hackathons', href: 'https://devpost.com/cheesetosht' }],
-		description: 'used participate in a lot of hackathons in college days'
+		description: 'used to participate in a lot of hackathons in college days'
 	}
 ];
 
