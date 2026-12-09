@@ -8,7 +8,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import WritingTile from '../components/WritingTile.astro';
 import SideQuests from '../components/SideQuests.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 
 const writings = (await getCollection('writings'))
 	.filter((writing: CollectionEntry<'writings'>) => !writing.data.draft)
@@ -21,7 +20,7 @@ const writings = (await getCollection('writings'))
 			<img
 				src="/illustration.webp"
 				alt="illustration"
-				class="size-full object-cover mix-blend-multiply dark:invert dark:mix-blend-screen dark:opacity-80"
+				class="size-full object-cover mix-blend-multiply dark:invert dark:mix-blend-screen dark:opacity-90"
 			/>
 		</div>
 		<div

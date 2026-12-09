@@ -13,7 +13,7 @@
 	let containerRect: DOMRect;
 
 	const eyePosition = spring({ x: 0, y: 0 }, { stiffness: 0.02, damping: 0.25 });
-	const pupilPosition = spring({ x: 0, y: 0 }, { stiffness: 0.04, damping: 0.25 });
+	const pupilPosition = spring({ x: 0, y: 0 }, { stiffness: 0.025, damping: 0.25 });
 
 	function calculateEyeMovement(mouseX: number, mouseY: number) {
 		const containerCenterX: number = containerRect.left + containerRect.width / 2;
