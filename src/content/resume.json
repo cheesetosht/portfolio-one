@@ -9,7 +9,7 @@
 		"label": "Product Engineer",
 		"email": "cheesetosht@gmail.com",
 		"url": "https://vrajshah.in",
-		"summary": "Product engineer specialising in frontend with 6 years at high-growth startups. Built component libraries, server-driven UI systems, and real-time interfaces from scratch. I care deeply about performance, visual craft, and code that scales.",
+		"summary": "Product engineer specialising in frontend with 5 years at high-growth startups. Built component libraries, server-driven UI systems, and real-time interfaces from scratch. I care deeply about performance, visual craft, and code that scales.",
 		"location": {
 			"city": "Bengaluru",
 			"countryCode": "IN"
@@ -27,15 +27,18 @@
 	},
 	"work": [
 		{
-			"name": "Wavelength",
-			"position": "Product Engineer (Contract)",
-			"url": "https://www.heywavelength.com",
-			"startDate": "2026-01-01",
-			"endDate": "2026-02-01",
+			"name": "Morphic",
+			"position": "Product Engineer",
+			"url": "https://www.morphic.io",
+			"startDate": "2026-06-01",
 			"summary": "",
 			"highlights": [
-				"Designed and developed a user modeling agent that builds vector images of users from scratch from both product & tech aspects",
-				"Architected a rudimentary custom memory system for the agents"
+				"Designed a custom agent harness on Pydantic AI, from product requirements to low-level system design, as a leaner path from a Hermes agent fork",
+				"Reorganised the whole platform's navigation to explain the product to first-time users, going from 10-15 sidebar options to 5-6 focused areas",
+				"Turn customer & sales input and short founder briefs into clear plans & priorities, making the day-to-day product calls along the way",
+				"Own frontend architecture & the design system, & build backend for product features",
+				"Rewrote the frontend feature by feature with shared shadcn components, design tokens, cleaner component architecture & 1 TanStack Query API client. Now migrating from Next.js to TanStack Start",
+				"Research competitors & similar products to raise the bar on product & UX"
 			]
 		},
 		{
@@ -127,7 +130,7 @@
 	"skills": [
 		{
 			"name": "Languages",
-			"keywords": ["TypeScript", "JavaScript", "Go", "Python"]
+			"keywords": ["TypeScript", "Python", "Go"]
 		},
 		{
 			"name": "Frontend",
@@ -170,56 +173,34 @@
 				"OpenAI",
 				"Groq",
 				"Deepgram",
-				"RAG",
 				"LLM proxies",
 				"AI agents",
 				"Agentic workflows",
-				"Agent memory",
-				"Multi-model orchestration",
-				"Voice AI",
 				"LLM guardrails",
-				"AI observability",
-				"Exa",
-				"Prompt engineering",
-				"Structured Outputs",
-				"Embeddings / Vector Search",
-				"RAG Pipelines",
-				"Model Context Protocol (MCP)",
-				"LLM / Computer Vision Training"
+				"AI observability"
 			]
 		},
 		{
 			"name": "Cloud & DevOps",
 			"keywords": [
-				"systemd",
 				"Nginx / Caddy",
-				"Bare Metal Provisioning",
 				"Google Cloud Platform (GCP)",
 				"Kubernetes",
 				"AWS",
 				"Docker",
-				"Vercel",
-				"Railway",
-				"Heroku",
+				"Serverless deployments",
 				"Temporal Workflows",
 				"GitHub Actions",
-				"CI/CD Pipelines",
-				"Serverless",
-				"Cloudflare"
+				"CI/CD Pipelines"
 			]
 		},
 		{
 			"name": "Architecture & Tooling",
 			"keywords": [
 				"Monorepos (Turborepo)",
-				"System Design",
-				"API Design",
 				"Microservices",
 				"CLI Tools",
-				"npm Package Publishing",
-				"Claude Code",
 				"Vim",
-				"A/B Testing",
 				"Mixpanel",
 				"PostHog",
 				"Figma"
