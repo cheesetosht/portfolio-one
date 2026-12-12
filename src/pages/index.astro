@@ -8,17 +8,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import WritingTile from '../components/WritingTile.astro';
 import SideQuests from '../components/SideQuests.astro';
-import ThemeDock from '../components/ThemeDock.astro';
 
 const writings = (await getCollection('writings'))
 	.filter((writing: CollectionEntry<'writings'>) => !writing.data.draft)
 	.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 ---
 
-<BaseLayout showToggle={false}>
-	<ThemeDock />
-	<!-- Fixed dock takes no space: keep the old toggle row (52px) plus mt-20 / sm:mt-36. -->
-	<header class="border-y border-border border-dashed flex mt-33 sm:mt-49">
+<BaseLayout>
+	<header class="border-y border-border border-dashed flex mt-20 sm:mt-36">
 		<!-- The square illustration sets the header height, so thicker borders add to it. -->
 		<div class="w-16 sm:w-24 aspect-square shrink-0">
 			<img

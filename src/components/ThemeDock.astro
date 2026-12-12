@@ -12,7 +12,7 @@ const MODES = [
 <div
 	role="group"
 	aria-label="theme"
-	class="fixed top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-popover p-1 shadow-lg print:hidden"
+	class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-popover p-1 shadow-lg print:hidden"
 >
 	{
 		MODES.map(({ mode, icon }) => (
@@ -27,7 +27,7 @@ const MODES = [
 				<Icon client:load icon={icon} class="size-4" aria-hidden="true" />
 				<span
 					aria-hidden="true"
-					class="pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 -translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 motion-reduce:transition-none bg-popover px-1.5 py-1 shadow-lg w-max text-2xs font-mono leading-none text-popover-foreground"
+					class="pointer-events-none absolute bottom-full left-1/2 mb-2.5 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 motion-reduce:transition-none bg-popover px-1.5 py-1 shadow-lg w-max text-2xs font-mono leading-none text-popover-foreground"
 				>
 					{mode}
 				</span>

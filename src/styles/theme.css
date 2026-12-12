@@ -30,7 +30,6 @@
 
 	/* Minion palette. */
 	--color-minion-ink: #100305;
-	--color-minion-yellow: #fae035;
 	--color-minion-blue: #46648e;
 	--color-minion-gray: #949699;
 }
@@ -39,7 +38,6 @@
 
 @theme inline {
 	--color-background: var(--background);
-	--color-surface: var(--surface);
 	--color-foreground: var(--foreground);
 	--color-foreground-secondary: var(--foreground-secondary);
 	--color-muted: var(--muted);
@@ -83,8 +81,6 @@
 	--selection: var(--color-forest-200);
 	--selection-foreground: var(--color-forest-950);
 	--shimmer-highlight: white;
-	/* Main column fill; transparent lets the page background show through. */
-	--surface: transparent;
 	color-scheme: light;
 }
 
@@ -115,17 +111,16 @@
 
 	:root.banana {
 		--background: white;
-		--surface: var(--color-minion-yellow);
 		--foreground: var(--color-minion-ink);
 		--foreground-secondary: var(--color-minion-ink);
-		--muted: color-mix(in oklab, var(--color-minion-yellow), black 6%);
+		--muted: var(--color-charcoal-100);
 		--muted-foreground: var(--color-minion-ink);
 		--popover: var(--color-minion-blue);
 		--popover-foreground: white;
 		--primary: var(--color-minion-ink);
 		--primary-foreground: white;
 		--primary-hover: var(--color-minion-blue);
-		--accent: color-mix(in oklab, var(--color-minion-yellow), black 6%);
+		--accent: var(--color-charcoal-100);
 		--accent-foreground: var(--color-minion-ink);
 		--link: var(--color-minion-blue);
 		--link-hover: var(--color-minion-ink);

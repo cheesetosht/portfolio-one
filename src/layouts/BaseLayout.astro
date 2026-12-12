@@ -1,14 +1,13 @@
 ---
-import ThemeToggle from '../components/ThemeToggle.astro';
+import ThemeDock from '../components/ThemeDock.astro';
 import '../styles/global.css';
 
 interface Props {
 	title?: string;
 	description?: string;
-	showToggle?: boolean;
 }
 
-const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.props;
+const { title = 'vraj shah', description = 'hi' } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,19 +26,10 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 				try {
 					preference = validatePreference(localStorage.getItem('theme'));
 				} catch {
-					// Storage may be unavailable; the toggle still works for this page.
+					// Storage may be unavailable; the dock still works for this page.
 				}
 
 				const syncControls = () => {
-					const button = document.querySelector('[data-theme-toggle]');
-					if (button) {
-						const next = modes[(modes.indexOf(preference) + 1) % modes.length];
-						const label = `Theme: ${preference}. Switch to ${next}`;
-						button.dataset.mode = preference;
-						button.setAttribute('aria-label', label);
-						button.setAttribute('title', label);
-						button.hidden = false;
-					}
 					document.querySelectorAll('[data-theme-option]').forEach((tile) => {
 						const active = tile.dataset.themeOption === preference;
 						tile.setAttribute('aria-pressed', String(active));
@@ -73,13 +63,8 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 				document.addEventListener('click', (event) => {
 					if (!(event.target instanceof Element)) return;
 					const option = event.target.closest('[data-theme-option]');
-					if (option) {
-						preference = validatePreference(option.dataset.themeOption);
-					} else if (event.target.closest('[data-theme-toggle]')) {
-						preference = modes[(modes.indexOf(preference) + 1) % modes.length];
-					} else {
-						return;
-					}
+					if (!option) return;
+					preference = validatePreference(option.dataset.themeOption);
 					try {
 						localStorage.setItem('theme', preference);
 					} catch {
@@ -114,19 +99,16 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 	<body>
 		<div class="container mx-auto max-w-xl text-sm px-3 sm:px-0">
 			<div
-				class="bg-surface border-x border-border border-dashed min-h-screen overflow-x-hidden flex flex-col"
+				class="border-x border-border border-dashed min-h-screen overflow-x-hidden flex flex-col"
 			>
-				{
-					showToggle && (
-						<div class="flex justify-end p-2 print:hidden">
-							<ThemeToggle />
-						</div>
-					)
-				}
-				<div class="flex-1">
+				<!-- Keeps the top spacing of the old toggle row (p-2 around a size-9 button). -->
+				<div class="h-13 print:hidden"></div>
+				<!-- Bottom padding keeps the last content clear of the fixed dock. -->
+				<div class="flex-1 pb-16 print:pb-0">
 					<slot />
 				</div>
 			</div>
 		</div>
+		<ThemeDock />
 	</body>
 </html>
