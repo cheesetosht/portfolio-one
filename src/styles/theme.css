@@ -26,19 +26,21 @@
 
 	/* Mintone 2027 colours of the year, sampled exactly from the @Minions swatches. */
 	--color-mintone-clown: #fc0b2b;
-	--color-mintone-denim: #1897ce;
 	--color-mintone-evil: #892dd6;
 
-	/* Sampled from the minion in the Clown Nose image: lit body and goggle frame. */
-	--color-minion-body: #edca72;
-	--color-minion-goggle: #738fae;
-	--color-minion-strap: #1f1f1f;
+	/* Minion palette. */
+	--color-minion-yellow: #fce029;
+	--color-minion-blue: #0a75bc;
+	--color-minion-gray: #949699;
+	--color-minion-brown: #a87a51;
+	--color-minion-black: #231f20;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
 	--color-background: var(--background);
+	--color-surface: var(--surface);
 	--color-foreground: var(--foreground);
 	--color-foreground-secondary: var(--foreground-secondary);
 	--color-muted: var(--muted);
@@ -63,6 +65,8 @@
 /* Share light values with print without duplicating the palette table. */
 :root {
 	--background: var(--color-charcoal-100);
+	/* Main column fill; transparent lets the page background show through. */
+	--surface: transparent;
 	--foreground: var(--color-forest-950);
 	--foreground-secondary: var(--color-charcoal-500);
 	--muted: var(--color-charcoal-200);
@@ -111,27 +115,42 @@
 	}
 
 	:root.banana {
-		--background: var(--color-minion-body);
-		--foreground: var(--color-minion-goggle);
-		--foreground-secondary: var(--color-minion-goggle);
-		--muted: color-mix(in oklab, var(--color-minion-body), black 8%);
-		--muted-foreground: var(--color-minion-goggle);
-		--popover: var(--color-minion-strap);
-		--popover-foreground: var(--color-minion-body);
-		--primary: var(--color-minion-goggle);
-		--primary-foreground: var(--color-minion-body);
-		--primary-hover: var(--color-mintone-denim);
-		--accent: color-mix(in oklab, var(--color-minion-body), black 8%);
-		--accent-foreground: var(--color-minion-goggle);
-		--link: var(--color-mintone-denim);
-		--link-hover: var(--color-mintone-evil);
-		--hint: var(--color-mintone-denim);
-		--border: var(--color-minion-goggle);
-		--ring: var(--color-mintone-denim);
-		--selection: var(--color-mintone-denim);
+		--background: var(--color-minion-blue);
+		--surface: var(--color-minion-yellow);
+		--foreground: var(--color-minion-black);
+		--foreground-secondary: var(--color-minion-black);
+		--muted: color-mix(in oklab, var(--color-minion-yellow), black 8%);
+		--muted-foreground: var(--color-minion-black);
+		--popover: var(--color-minion-blue);
+		--popover-foreground: white;
+		--primary: var(--color-minion-black);
+		--primary-foreground: var(--color-minion-yellow);
+		--primary-hover: var(--color-minion-brown);
+		--accent: color-mix(in oklab, var(--color-minion-yellow), black 8%);
+		--accent-foreground: var(--color-minion-black);
+		--link: var(--color-minion-brown);
+		--link-hover: var(--color-minion-blue);
+		--hint: var(--color-minion-brown);
+		--border: var(--color-minion-gray);
+		--ring: var(--color-minion-blue);
+		--selection: var(--color-minion-blue);
 		--selection-foreground: white;
 		--shimmer-highlight: var(--color-mintone-clown);
 		--taste: var(--color-mintone-evil);
 		color-scheme: light;
+	}
+
+	/* Tailwind hard-codes 1px border widths; banana mode draws them at 4px. */
+	:root.banana .border {
+		border-width: 4px;
+	}
+	:root.banana .border-x {
+		border-inline-width: 4px;
+	}
+	:root.banana .border-y {
+		border-block-width: 4px;
+	}
+	:root.banana .border-b {
+		border-bottom-width: 4px;
 	}
 }
