@@ -18,8 +18,9 @@ const writings = (await getCollection('writings'))
 <BaseLayout showToggle={false}>
 	<ThemeDock />
 	<!-- Fixed dock takes no space: keep the old toggle row (52px) plus mt-20 / sm:mt-36. -->
-	<header class="border-y border-border border-dashed flex h-16 sm:h-24 mt-33 sm:mt-49">
-		<div class="size-16 sm:size-24">
+	<header class="border-y border-border border-dashed flex mt-33 sm:mt-49">
+		<!-- The square illustration sets the header height, so thicker borders add to it. -->
+		<div class="w-16 sm:w-24 aspect-square shrink-0">
 			<img
 				src="/illustration.webp"
 				alt="illustration"
@@ -38,7 +39,7 @@ const writings = (await getCollection('writings'))
 				product engineer
 			</p>
 		</div>
-		<div class="relative flex justify-center items-center size-16 sm:size-24">
+		<div class="relative flex justify-center items-center w-16 sm:w-24 shrink-0">
 			<Eyes client:load />
 			<span
 				class="hint-fade whitespace-nowrap absolute top-full mt-0.5 right-2 text-2xs leading-normal text-hint italic pointer-events-none sm:hidden"

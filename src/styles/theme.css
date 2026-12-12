@@ -40,7 +40,6 @@
 
 @theme inline {
 	--color-background: var(--background);
-	--color-surface: var(--surface);
 	--color-foreground: var(--foreground);
 	--color-foreground-secondary: var(--foreground-secondary);
 	--color-muted: var(--muted);
@@ -65,8 +64,6 @@
 /* Share light values with print without duplicating the palette table. */
 :root {
 	--background: var(--color-charcoal-100);
-	/* Main column fill; transparent lets the page background show through. */
-	--surface: transparent;
 	--foreground: var(--color-forest-950);
 	--foreground-secondary: var(--color-charcoal-500);
 	--muted: var(--color-charcoal-200);
@@ -115,8 +112,8 @@
 	}
 
 	:root.banana {
-		--background: var(--color-minion-blue);
-		--surface: var(--color-minion-yellow);
+		/* Yellow page colour: iOS Safari tints its bars and overscroll from it. */
+		--background: var(--color-minion-yellow);
 		--foreground: var(--color-minion-brown);
 		--foreground-secondary: var(--color-minion-brown);
 		--muted: color-mix(in oklab, var(--color-minion-yellow), black 8%);
@@ -138,6 +135,27 @@
 		--shimmer-highlight: var(--color-mintone-clown);
 		--taste: var(--color-mintone-evil);
 		color-scheme: light;
+	}
+
+	/*
+	 * Blue sides are an image, not the background colour, so they stay beside the column
+	 * and never reach Safari's bars or bounce area. --side mirrors the column layout:
+	 * 0.75rem padding on mobile, centred 36rem column from sm up.
+	 */
+	:root.banana body {
+		--side: max(0.75rem, 50% - 17.25rem);
+		background-image: linear-gradient(
+			to right,
+			var(--color-minion-blue) var(--side),
+			transparent var(--side),
+			transparent calc(100% - var(--side)),
+			var(--color-minion-blue) calc(100% - var(--side))
+		);
+	}
+	@media (width >= 40rem) {
+		:root.banana body {
+			--side: max(0px, 50% - 18rem);
+		}
 	}
 
 	/* Tailwind hard-codes 1px border widths; banana mode draws them at 4px. */
