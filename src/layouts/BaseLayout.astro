@@ -51,18 +51,6 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 					const isDark = preference === 'system' ? systemTheme.matches : preference === 'dark';
 					root.classList.toggle('dark', isDark);
 					root.classList.toggle('banana', preference === 'banana');
-					// Older iOS Safari tints its bars from theme-color; keep it on banana yellow.
-					let themeColor = document.querySelector('meta[name="theme-color"]');
-					if (preference === 'banana') {
-						if (!themeColor) {
-							themeColor = document.createElement('meta');
-							themeColor.name = 'theme-color';
-							document.head.append(themeColor);
-						}
-						themeColor.content = '#fce029'; // --color-minion-yellow
-					} else {
-						themeColor?.remove();
-					}
 					syncControls();
 				};
 

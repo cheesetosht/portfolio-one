@@ -29,11 +29,10 @@
 	--color-mintone-evil: #892dd6;
 
 	/* Minion palette. */
-	--color-minion-yellow: #fce029;
-	--color-minion-blue: #0a75bc;
+	--color-minion-ink: #100305;
+	--color-minion-yellow: #fae035;
+	--color-minion-blue: #4e6d97;
 	--color-minion-gray: #949699;
-	--color-minion-brown: #a87a51;
-	--color-minion-black: #231f20;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -83,6 +82,8 @@
 	--selection: var(--color-forest-200);
 	--selection-foreground: var(--color-forest-950);
 	--shimmer-highlight: white;
+	/* Multiplied over the greyscale photos; transparent leaves them grey. */
+	--photo-tint: transparent;
 	color-scheme: light;
 }
 
@@ -112,50 +113,29 @@
 	}
 
 	:root.banana {
-		/* Yellow page colour: iOS Safari tints its bars and overscroll from it. */
-		--background: var(--color-minion-yellow);
-		--foreground: var(--color-minion-brown);
-		--foreground-secondary: var(--color-minion-brown);
-		--muted: color-mix(in oklab, var(--color-minion-yellow), black 8%);
-		--muted-foreground: var(--color-minion-brown);
+		--background: white;
+		--foreground: var(--color-minion-ink);
+		--foreground-secondary: var(--color-minion-ink);
+		--muted: var(--color-charcoal-100);
+		--muted-foreground: var(--color-minion-ink);
 		--popover: var(--color-minion-blue);
 		--popover-foreground: white;
-		--primary: var(--color-minion-brown);
-		--primary-foreground: var(--color-minion-yellow);
-		--primary-hover: var(--color-minion-black);
-		--accent: color-mix(in oklab, var(--color-minion-yellow), black 8%);
-		--accent-foreground: var(--color-minion-brown);
-		--link: var(--color-minion-black);
-		--link-hover: var(--color-minion-blue);
-		--hint: var(--color-minion-black);
+		--primary: var(--color-minion-ink);
+		--primary-foreground: white;
+		--primary-hover: var(--color-minion-blue);
+		--accent: var(--color-charcoal-100);
+		--accent-foreground: var(--color-minion-ink);
+		--link: var(--color-minion-blue);
+		--link-hover: var(--color-minion-ink);
+		--hint: var(--color-minion-blue);
 		--border: var(--color-minion-gray);
 		--ring: var(--color-minion-blue);
 		--selection: var(--color-minion-blue);
 		--selection-foreground: white;
 		--shimmer-highlight: var(--color-mintone-clown);
 		--taste: var(--color-mintone-evil);
+		--photo-tint: var(--color-minion-yellow);
 		color-scheme: light;
-	}
-
-	/*
-	 * Blue sides are an image, not the background colour, so they stay beside the column
-	 * and never reach Safari's bars or bounce area. --side mirrors the column layout:
-	 * 0.75rem padding on mobile, centred 36rem column from sm up.
-	 */
-	:root.banana body {
-		--side: max(0.75rem, 50% - 17.25rem);
-		background-image: linear-gradient(
-			to right,
-			var(--color-minion-blue) var(--side),
-			transparent var(--side),
-			transparent calc(100% - var(--side)),
-			var(--color-minion-blue) calc(100% - var(--side))
-		);
-	}
-	@media (width >= 40rem) {
-		:root.banana body {
-			--side: max(0px, 50% - 18rem);
-		}
 	}
 
 	/* Tailwind hard-codes 1px border widths; banana mode draws them at 4px. */
