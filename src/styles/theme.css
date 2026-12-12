@@ -26,11 +26,13 @@
 
 	/* Mintone 2027 colours of the year, sampled exactly from the @Minions swatches. */
 	--color-mintone-clown: #fc0b2b;
-	--color-mintone-hazmat: #ff9600;
-	--color-mintone-glow: #deff40;
-	--color-mintone-turbulence: #88df17;
 	--color-mintone-denim: #1897ce;
 	--color-mintone-evil: #892dd6;
+
+	/* Sampled from the minion in the Clown Nose image: lit body and goggle frame. */
+	--color-minion-body: #edca72;
+	--color-minion-goggle: #738fae;
+	--color-minion-strap: #1f1f1f;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -108,28 +110,28 @@
 		color-scheme: dark;
 	}
 
-	/* Minion mode rides on .dark so dark: utilities still apply; these tokens win on specificity. */
-	:root.dark.minion {
-		--background: #121210;
-		--foreground: var(--color-mintone-glow);
-		--foreground-secondary: var(--color-charcoal-300);
-		--muted: var(--color-charcoal-800);
-		--muted-foreground: var(--color-charcoal-400);
-		--popover: var(--color-charcoal-950);
-		--popover-foreground: var(--color-charcoal-300);
-		--primary: var(--color-mintone-glow);
-		--primary-foreground: #121210;
-		--primary-hover: var(--color-mintone-turbulence);
-		--accent: var(--color-charcoal-800);
-		--accent-foreground: var(--color-mintone-glow);
+	:root.banana {
+		--background: var(--color-minion-body);
+		--foreground: var(--color-minion-goggle);
+		--foreground-secondary: var(--color-minion-goggle);
+		--muted: color-mix(in oklab, var(--color-minion-body), black 8%);
+		--muted-foreground: var(--color-minion-goggle);
+		--popover: var(--color-minion-strap);
+		--popover-foreground: var(--color-minion-body);
+		--primary: var(--color-minion-goggle);
+		--primary-foreground: var(--color-minion-body);
+		--primary-hover: var(--color-mintone-denim);
+		--accent: color-mix(in oklab, var(--color-minion-body), black 8%);
+		--accent-foreground: var(--color-minion-goggle);
 		--link: var(--color-mintone-denim);
-		--link-hover: var(--color-mintone-hazmat);
-		--hint: var(--color-mintone-hazmat);
-		--border: var(--color-charcoal-700);
-		--ring: var(--color-mintone-turbulence);
-		--selection: var(--color-mintone-evil);
+		--link-hover: var(--color-mintone-evil);
+		--hint: var(--color-mintone-denim);
+		--border: var(--color-minion-goggle);
+		--ring: var(--color-mintone-denim);
+		--selection: var(--color-mintone-denim);
 		--selection-foreground: white;
 		--shimmer-highlight: var(--color-mintone-clown);
-		color-scheme: dark;
+		--taste: var(--color-mintone-evil);
+		color-scheme: light;
 	}
 }

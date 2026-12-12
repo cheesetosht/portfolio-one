@@ -19,7 +19,7 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 			(() => {
 				const root = document.documentElement;
 				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-				const modes = ['light', 'dark', 'system', 'minion'];
+				const modes = ['light', 'dark', 'system', 'banana'];
 				// Light is the default when nothing valid is saved.
 				const validatePreference = (value) => (modes.includes(value) ? value : 'light');
 				let preference = 'light';
@@ -48,11 +48,9 @@ const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.pro
 				};
 
 				const applyTheme = () => {
-					const isMinion = preference === 'minion';
-					const isDark =
-						isMinion || (preference === 'system' ? systemTheme.matches : preference === 'dark');
+					const isDark = preference === 'system' ? systemTheme.matches : preference === 'dark';
 					root.classList.toggle('dark', isDark);
-					root.classList.toggle('minion', isMinion);
+					root.classList.toggle('banana', preference === 'banana');
 					syncControls();
 				};
 
