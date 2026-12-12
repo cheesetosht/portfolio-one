@@ -5,9 +5,10 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	showToggle?: boolean;
 }
 
-const { title = 'vraj shah', description = 'hi' } = Astro.props;
+const { title = 'vraj shah', description = 'hi', showToggle = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,7 +19,7 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 			(() => {
 				const root = document.documentElement;
 				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-				const modes = ['light', 'dark', 'system'];
+				const modes = ['light', 'dark', 'system', 'minion'];
 				// Light is the default when nothing valid is saved.
 				const validatePreference = (value) => (modes.includes(value) ? value : 'light');
 				let preference = 'light';
@@ -29,26 +30,35 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 					// Storage may be unavailable; the toggle still works for this page.
 				}
 
-				const syncButton = () => {
+				const syncControls = () => {
 					const button = document.querySelector('[data-theme-toggle]');
-					if (!button) return;
-					const next = modes[(modes.indexOf(preference) + 1) % modes.length];
-					const label = `Theme: ${preference}. Switch to ${next}`;
-					button.dataset.mode = preference;
-					button.setAttribute('aria-label', label);
-					button.setAttribute('title', label);
-					button.hidden = false;
+					if (button) {
+						const next = modes[(modes.indexOf(preference) + 1) % modes.length];
+						const label = `Theme: ${preference}. Switch to ${next}`;
+						button.dataset.mode = preference;
+						button.setAttribute('aria-label', label);
+						button.setAttribute('title', label);
+						button.hidden = false;
+					}
+					document.querySelectorAll('[data-theme-option]').forEach((tile) => {
+						const active = tile.dataset.themeOption === preference;
+						tile.setAttribute('aria-pressed', String(active));
+						tile.toggleAttribute('data-active', active);
+					});
 				};
 
 				const applyTheme = () => {
-					const isDark = preference === 'system' ? systemTheme.matches : preference === 'dark';
+					const isMinion = preference === 'minion';
+					const isDark =
+						isMinion || (preference === 'system' ? systemTheme.matches : preference === 'dark');
 					root.classList.toggle('dark', isDark);
-					syncButton();
+					root.classList.toggle('minion', isMinion);
+					syncControls();
 				};
 
 				// Resolve the theme before the browser paints the page.
 				applyTheme();
-				document.addEventListener('DOMContentLoaded', syncButton, { once: true });
+				document.addEventListener('DOMContentLoaded', syncControls, { once: true });
 				systemTheme.addEventListener('change', () => {
 					if (preference === 'system') applyTheme();
 				});
@@ -64,8 +74,14 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				});
 				document.addEventListener('click', (event) => {
 					if (!(event.target instanceof Element)) return;
-					if (!event.target.closest('[data-theme-toggle]')) return;
-					preference = modes[(modes.indexOf(preference) + 1) % modes.length];
+					const option = event.target.closest('[data-theme-option]');
+					if (option) {
+						preference = validatePreference(option.dataset.themeOption);
+					} else if (event.target.closest('[data-theme-toggle]')) {
+						preference = modes[(modes.indexOf(preference) + 1) % modes.length];
+					} else {
+						return;
+					}
 					try {
 						localStorage.setItem('theme', preference);
 					} catch {
@@ -102,9 +118,13 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 			<div
 				class="border-x border-border border-dashed min-h-screen overflow-x-hidden flex flex-col"
 			>
-				<div class="flex justify-end p-2 print:hidden">
-					<ThemeToggle />
-				</div>
+				{
+					showToggle && (
+						<div class="flex justify-end p-2 print:hidden">
+							<ThemeToggle />
+						</div>
+					)
+				}
 				<div class="flex-1">
 					<slot />
 				</div>

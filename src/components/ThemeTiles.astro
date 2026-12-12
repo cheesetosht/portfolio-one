@@ -1,0 +1,89 @@
+---
+import Icon from '@iconify/svelte';
+
+// Previews use fixed colours so every tile looks the same whichever theme is active.
+const TILES = [
+	{
+		mode: 'light',
+		icon: 'tabler:sun',
+		ink: 'text-forest-950',
+		fill: 'bg-charcoal-100'
+	},
+	{
+		mode: 'dark',
+		icon: 'tabler:moon',
+		ink: 'text-forest-50',
+		fill: 'bg-charcoal-900'
+	},
+	{
+		mode: 'system',
+		icon: 'tabler:device-desktop',
+		ink: 'text-forest-950',
+		fill: 'bg-[linear-gradient(to_bottom_right,var(--color-charcoal-100)_50%,var(--color-charcoal-900)_50%)]'
+	},
+	{
+		mode: 'minion',
+		icon: 'tabler:eyeglass-2',
+		ink: 'text-mintone-glow',
+		fill: 'bg-[#121210]'
+	}
+];
+
+const MINTONE = [
+	'bg-mintone-clown',
+	'bg-mintone-hazmat',
+	'bg-mintone-glow',
+	'bg-mintone-turbulence',
+	'bg-mintone-denim',
+	'bg-mintone-evil'
+];
+---
+
+<div
+	role="group"
+	aria-label="theme"
+	class="grid grid-cols-4 h-[132px] sm:h-[196px] divide-x divide-dashed divide-border print:hidden"
+>
+	{
+		TILES.map((tile) => (
+			<button
+				type="button"
+				data-theme-option={tile.mode}
+				aria-pressed="false"
+				aria-label={`${tile.mode} theme`}
+				title={`${tile.mode} theme`}
+				class="group relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+			>
+				<span
+					class={`absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none ${tile.fill}`}
+				>
+					{tile.mode === 'minion' && (
+						<span class="absolute inset-x-0 bottom-0 h-2/5 flex">
+							{MINTONE.map((swatch) => (
+								<span class={`flex-1 ${swatch}`} />
+							))}
+						</span>
+					)}
+					{tile.mode !== 'system' && tile.mode !== 'minion' && (
+						<span
+							class={`absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-heading text-2xl sm:text-4xl font-semibold leading-none ${tile.ink}`}
+						>
+							Aa
+						</span>
+					)}
+				</span>
+				<span
+					class={`absolute top-2 left-2.5 sm:top-3 sm:left-4 flex flex-col items-start gap-1 font-mono text-2xs lowercase leading-none ${tile.ink}`}
+				>
+					{/* @ts-expect-error - Iconify Svelte types not properly recognized in Astro */}
+					<Icon client:load icon={tile.icon} class="size-4 sm:size-5" aria-hidden="true" />
+					<span>
+						{tile.mode}
+						<span class="hidden group-data-active:inline">&bull;</span>
+					</span>
+				</span>
+				<span class="pointer-events-none absolute inset-0 ring-2 ring-inset ring-ring opacity-0 transition-opacity duration-300 group-data-active:opacity-100 motion-reduce:transition-none" />
+			</button>
+		))
+	}
+</div>
