@@ -39,6 +39,7 @@
 
 @theme inline {
 	--color-background: var(--background);
+	--color-surface: var(--surface);
 	--color-foreground: var(--foreground);
 	--color-foreground-secondary: var(--foreground-secondary);
 	--color-muted: var(--muted);
@@ -82,8 +83,8 @@
 	--selection: var(--color-forest-200);
 	--selection-foreground: var(--color-forest-950);
 	--shimmer-highlight: white;
-	/* Multiplied over the greyscale photos; transparent leaves them grey. */
-	--photo-tint: transparent;
+	/* Main column fill; transparent lets the page background show through. */
+	--surface: transparent;
 	color-scheme: light;
 }
 
@@ -114,16 +115,17 @@
 
 	:root.banana {
 		--background: white;
+		--surface: var(--color-minion-yellow);
 		--foreground: var(--color-minion-ink);
 		--foreground-secondary: var(--color-minion-ink);
-		--muted: var(--color-charcoal-100);
+		--muted: color-mix(in oklab, var(--color-minion-yellow), black 6%);
 		--muted-foreground: var(--color-minion-ink);
 		--popover: var(--color-minion-blue);
 		--popover-foreground: white;
 		--primary: var(--color-minion-ink);
 		--primary-foreground: white;
 		--primary-hover: var(--color-minion-blue);
-		--accent: var(--color-charcoal-100);
+		--accent: color-mix(in oklab, var(--color-minion-yellow), black 6%);
 		--accent-foreground: var(--color-minion-ink);
 		--link: var(--color-minion-blue);
 		--link-hover: var(--color-minion-ink);
@@ -134,21 +136,6 @@
 		--selection-foreground: white;
 		--shimmer-highlight: var(--color-mintone-clown);
 		--taste: var(--color-mintone-evil);
-		--photo-tint: var(--color-minion-yellow);
 		color-scheme: light;
-	}
-
-	/* Tailwind hard-codes 1px border widths; banana mode draws them at 4px. */
-	:root.banana .border {
-		border-width: 4px;
-	}
-	:root.banana .border-x {
-		border-inline-width: 4px;
-	}
-	:root.banana .border-y {
-		border-block-width: 4px;
-	}
-	:root.banana .border-b {
-		border-bottom-width: 4px;
 	}
 }
