@@ -79,7 +79,7 @@ code {
 
 .shimmer {
 	text-align: center;
-	color: inherit;
+	color: var(--taste, inherit);
 	background: linear-gradient(
 		to right,
 		currentColor 0%,

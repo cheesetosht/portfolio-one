@@ -23,6 +23,15 @@
 	--color-charcoal-800: oklch(0.274 0.006 55);
 	--color-charcoal-900: oklch(0.21 0.006 58);
 	--color-charcoal-950: oklch(0.141 0.005 60);
+
+	/* Mintone 2027 colours of the year, sampled exactly from the @Minions swatches. */
+	--color-mintone-clown: #fc0b2b;
+	--color-mintone-evil: #892dd6;
+
+	/* Minion palette. */
+	--color-minion-ink: #100305;
+	--color-minion-blue: #46648e;
+	--color-minion-gray: #949699;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -98,5 +107,30 @@
 		--selection-foreground: var(--color-forest-50);
 		--shimmer-highlight: white;
 		color-scheme: dark;
+	}
+
+	:root.banana {
+		--background: white;
+		--foreground: var(--color-minion-ink);
+		--foreground-secondary: var(--color-minion-ink);
+		--muted: var(--color-charcoal-100);
+		--muted-foreground: var(--color-minion-ink);
+		--popover: var(--color-minion-blue);
+		--popover-foreground: white;
+		--primary: var(--color-minion-ink);
+		--primary-foreground: white;
+		--primary-hover: var(--color-minion-blue);
+		--accent: var(--color-charcoal-100);
+		--accent-foreground: var(--color-minion-ink);
+		--link: var(--color-minion-blue);
+		--link-hover: var(--color-minion-ink);
+		--hint: var(--color-minion-blue);
+		--border: var(--color-minion-gray);
+		--ring: var(--color-minion-blue);
+		--selection: var(--color-minion-blue);
+		--selection-foreground: white;
+		--shimmer-highlight: var(--color-mintone-clown);
+		--taste: var(--color-mintone-evil);
+		color-scheme: light;
 	}
 }

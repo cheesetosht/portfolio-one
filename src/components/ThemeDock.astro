@@ -1,0 +1,37 @@
+---
+import Icon from '@iconify/svelte';
+
+const MODES = [
+	{ mode: 'light', icon: 'tabler:sun' },
+	{ mode: 'dark', icon: 'tabler:moon' },
+	{ mode: 'system', icon: 'tabler:device-desktop' },
+	{ mode: 'banana', icon: 'tabler:banana' }
+];
+---
+
+<div
+	role="group"
+	aria-label="theme"
+	class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-popover p-1 shadow-lg print:hidden"
+>
+	{
+		MODES.map(({ mode, icon }) => (
+			<button
+				type="button"
+				data-theme-option={mode}
+				aria-pressed="false"
+				aria-label={`${mode} theme`}
+				class="group relative flex size-7 items-center justify-center rounded-full cursor-pointer text-popover-foreground/55 hover:text-popover-foreground data-active:bg-white/15 data-active:text-popover-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring transition-colors motion-reduce:transition-none"
+			>
+				{/* @ts-expect-error - Iconify Svelte types not properly recognized in Astro */}
+				<Icon client:load icon={icon} class="size-4" aria-hidden="true" />
+				<span
+					aria-hidden="true"
+					class="pointer-events-none absolute bottom-full left-1/2 mb-2.5 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 motion-reduce:transition-none bg-popover px-1.5 py-1 shadow-lg w-max text-2xs font-mono leading-none text-popover-foreground"
+				>
+					{mode}
+				</span>
+			</button>
+		))
+	}
+</div>

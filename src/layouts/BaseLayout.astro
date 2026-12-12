@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from '../components/ThemeToggle.astro';
+import ThemeDock from '../components/ThemeDock.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -18,7 +18,7 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 			(() => {
 				const root = document.documentElement;
 				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-				const modes = ['light', 'dark', 'system'];
+				const modes = ['light', 'dark', 'system', 'banana'];
 				// Light is the default when nothing valid is saved.
 				const validatePreference = (value) => (modes.includes(value) ? value : 'light');
 				let preference = 'light';
@@ -26,29 +26,27 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				try {
 					preference = validatePreference(localStorage.getItem('theme'));
 				} catch {
-					// Storage may be unavailable; the toggle still works for this page.
+					// Storage may be unavailable; the dock still works for this page.
 				}
 
-				const syncButton = () => {
-					const button = document.querySelector('[data-theme-toggle]');
-					if (!button) return;
-					const next = modes[(modes.indexOf(preference) + 1) % modes.length];
-					const label = `Theme: ${preference}. Switch to ${next}`;
-					button.dataset.mode = preference;
-					button.setAttribute('aria-label', label);
-					button.setAttribute('title', label);
-					button.hidden = false;
+				const syncControls = () => {
+					document.querySelectorAll('[data-theme-option]').forEach((tile) => {
+						const active = tile.dataset.themeOption === preference;
+						tile.setAttribute('aria-pressed', String(active));
+						tile.toggleAttribute('data-active', active);
+					});
 				};
 
 				const applyTheme = () => {
 					const isDark = preference === 'system' ? systemTheme.matches : preference === 'dark';
 					root.classList.toggle('dark', isDark);
-					syncButton();
+					root.classList.toggle('banana', preference === 'banana');
+					syncControls();
 				};
 
 				// Resolve the theme before the browser paints the page.
 				applyTheme();
-				document.addEventListener('DOMContentLoaded', syncButton, { once: true });
+				document.addEventListener('DOMContentLoaded', syncControls, { once: true });
 				systemTheme.addEventListener('change', () => {
 					if (preference === 'system') applyTheme();
 				});
@@ -64,8 +62,9 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 				});
 				document.addEventListener('click', (event) => {
 					if (!(event.target instanceof Element)) return;
-					if (!event.target.closest('[data-theme-toggle]')) return;
-					preference = modes[(modes.indexOf(preference) + 1) % modes.length];
+					const option = event.target.closest('[data-theme-option]');
+					if (!option) return;
+					preference = validatePreference(option.dataset.themeOption);
 					try {
 						localStorage.setItem('theme', preference);
 					} catch {
@@ -102,13 +101,14 @@ const { title = 'vraj shah', description = 'hi' } = Astro.props;
 			<div
 				class="border-x border-border border-dashed min-h-screen overflow-x-hidden flex flex-col"
 			>
-				<div class="flex justify-end p-2 print:hidden">
-					<ThemeToggle />
-				</div>
-				<div class="flex-1">
+				<!-- Keeps the top spacing of the old toggle row (p-2 around a size-9 button). -->
+				<div class="h-13 print:hidden"></div>
+				<!-- Bottom padding keeps the last content clear of the fixed dock. -->
+				<div class="flex-1 pb-16 print:pb-0">
 					<slot />
 				</div>
 			</div>
 		</div>
+		<ThemeDock />
 	</body>
 </html>
