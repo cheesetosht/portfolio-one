@@ -117,20 +117,20 @@
 	:root.banana {
 		--background: var(--color-minion-blue);
 		--surface: var(--color-minion-yellow);
-		--foreground: var(--color-minion-black);
-		--foreground-secondary: var(--color-minion-black);
+		--foreground: var(--color-minion-brown);
+		--foreground-secondary: var(--color-minion-brown);
 		--muted: color-mix(in oklab, var(--color-minion-yellow), black 8%);
-		--muted-foreground: var(--color-minion-black);
+		--muted-foreground: var(--color-minion-brown);
 		--popover: var(--color-minion-blue);
 		--popover-foreground: white;
-		--primary: var(--color-minion-black);
+		--primary: var(--color-minion-brown);
 		--primary-foreground: var(--color-minion-yellow);
-		--primary-hover: var(--color-minion-brown);
+		--primary-hover: var(--color-minion-black);
 		--accent: color-mix(in oklab, var(--color-minion-yellow), black 8%);
-		--accent-foreground: var(--color-minion-black);
-		--link: var(--color-minion-brown);
+		--accent-foreground: var(--color-minion-brown);
+		--link: var(--color-minion-black);
 		--link-hover: var(--color-minion-blue);
-		--hint: var(--color-minion-brown);
+		--hint: var(--color-minion-black);
 		--border: var(--color-minion-gray);
 		--ring: var(--color-minion-blue);
 		--selection: var(--color-minion-blue);
